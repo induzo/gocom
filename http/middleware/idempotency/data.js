@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1794757006017,
+  "lastUpdate": 1797064708623,
   "repoUrl": "https://github.com/induzo/gocom",
   "entries": {
     "Benchmark": [
@@ -2496,6 +2496,54 @@ window.BENCHMARK_DATA = {
             "value": 29,
             "unit": "allocs/op",
             "extra": "321062 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "committer": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "distinct": true,
+          "id": "ad306168ae3a9c93fce657c060da193a143dbd4e",
+          "message": "docs(changelog): update CHANGELOG.md for database/pgx-slog/v1.0.51",
+          "timestamp": "2026-12-12T16:36:28+08:00",
+          "tree_id": "be1430517dc26d15005c27d20ce5624584a9fab8",
+          "url": "https://github.com/induzo/gocom/commit/ad306168ae3a9c93fce657c060da193a143dbd4e"
+        },
+        "date": 1797064708094,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkMiddleware",
+            "value": 6595,
+            "unit": "ns/op\t    2162 B/op\t      29 allocs/op",
+            "extra": "176804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMiddleware - ns/op",
+            "value": 6595,
+            "unit": "ns/op",
+            "extra": "176804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMiddleware - B/op",
+            "value": 2162,
+            "unit": "B/op",
+            "extra": "176804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkMiddleware - allocs/op",
+            "value": 29,
+            "unit": "allocs/op",
+            "extra": "176804 times\n4 procs"
           }
         ]
       }
