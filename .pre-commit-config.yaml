@@ -13,32 +13,42 @@ repos:
   - id: check-yaml
   - id: check-json
   - id: check-toml
-- repo: https://github.com/compilerla/conventional-pre-commit
-  rev: v4.5.0
-  hooks:
-    - id: conventional-pre-commit
-      stages: [commit-msg]
-      args: []
 - repo: https://github.com/gitleaks/gitleaks
   rev: v8.30.1
   hooks:
     - id: gitleaks
+- repo: https://github.com/rhysd/actionlint
+  rev: v1.7.12
+  hooks:
+    - id: actionlint
+- repo: https://github.com/zizmorcore/zizmor-pre-commit
+  rev: v1.33.1
+  hooks:
+    - id: zizmor
 - repo: local
   hooks:
+  # same tool and config (cog.toml) as the conv commits CI check
+  - id: cog-verify
+    name: cog-verify
+    entry: cog verify --file
+    language: rust
+    additional_dependencies: ["cli:cocogitto:7.0.0"]
+    stages: [commit-msg]
   - id: go-tidy
     name: go-tidy
-    entry: |
-      sh -c 'set -o pipefail; go mod tidy | tee /dev/stderr | grep -q FAIL && exit 1 || exit 0'
+    entry: make tidy-all
     language: system
+    files: (\.go|go\.mod|go\.sum)$
+    pass_filenames: false
   - id: go-lint
     name: go-lint
-    entry: |
-      sh -c 'set -o pipefail; make lint-all | tee /dev/stderr | grep -q FAIL && exit 1 || exit 0'
+    entry: make lint-all
     language: system
+    pass_filenames: false
     stages: [pre-push]
   - id: go-tests
     name: go-tests
-    entry: |
-      sh -c 'set -o pipefail; make test-all | tee /dev/stderr | grep -q FAIL && exit 1 || exit 0'
+    entry: make test-all
     language: system
+    pass_filenames: false
     stages: [pre-push]

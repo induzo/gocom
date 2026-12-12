@@ -4,7 +4,26 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
       actions:
+        patterns:
+          - "*"
+  - package-ecosystem: "gomod"
+    directories:
+      - "/database/pginit"
+      - "/database/pgx-slog"
+      - "/http/health"
+      - "/http/middleware/idempotency"
+      - "/http/middleware/valkeydempotency"
+      - "/http/middleware/writablecontext"
+      - "/shutdown"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      gomod:
         patterns:
           - "*"

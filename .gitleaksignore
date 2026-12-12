@@ -1,0 +1,6 @@
+# false positives: hashes in an old detect-secrets baseline (removed since)
+f2c098398e142f90b6042714c9ac0bbfb8135b0f:.secrets.baseline:generic-api-key:115
+f2c098398e142f90b6042714c9ac0bbfb8135b0f:.secrets.baseline:generic-api-key:124
+f2c098398e142f90b6042714c9ac0bbfb8135b0f:.secrets.baseline:generic-api-key:133
+f2c098398e142f90b6042714c9ac0bbfb8135b0f:.secrets.baseline:generic-api-key:142
+f2c098398e142f90b6042714c9ac0bbfb8135b0f:.secrets.baseline:generic-api-key:149

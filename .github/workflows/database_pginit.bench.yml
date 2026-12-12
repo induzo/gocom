@@ -21,4 +21,3 @@ jobs:
     uses: ./.github/workflows/_bench.yml
     with:
       module: database/pginit
-    secrets: inherit

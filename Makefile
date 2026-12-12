@@ -1,7 +1,7 @@
 .PHONY: all clean docs-gen \
 		changelogs-gen \
 		readme-version-table-update \
-		lint sec-scan upgrade release test-all coverage test leak \
+		lint lint-all sec-scan vuln-scan-all tidy-all upgrade release test-all coverage test leak \
 		bench bench-compare
 
 help: ## show this help
@@ -71,17 +71,14 @@ readme-version-table-update: ## update version table in README.md to latest vers
 # lint #
 ########
 
-lint-all: ## lints the entire codebase
+lint-all: ## lints the entire codebase, fails if any module has issues
 	@( \
+		status=0; \
 		for module in $(ALL_MODULES_SPACE_SEP); do \
-			if [ -z $$module ]; then \
-				break; \
-			fi; \
-			pushd $$module > /dev/null; \
 			echo "checking" $$module; \
-			golangci-lint run ; \
-			popd > /dev/null; \
-		done \
+			(cd $$module && golangci-lint run) || status=1; \
+		done; \
+		exit $$status \
 	)
 
 lint-specific: ## lints a specific module
@@ -106,16 +103,27 @@ sec-scan: trivy-scan vuln-scan-all ## scan for sec issues
 trivy-scan: ## scan for sec issues with trivy (trivy binary needed)
 	trivy fs --exit-code 1 --no-progress --severity HIGH ./
 
-vuln-scan-all: ## scan for sec issues with govulncheck (govulncheck binary needed)
+vuln-scan-all: ## scan for sec issues with govulncheck (govulncheck binary needed), fails if any module is affected
 	@( \
+		status=0; \
 		for module in $(ALL_MODULES_SPACE_SEP); do \
-			if [ -z $$module ]; then \
-				break; \
-			fi; \
-			pushd $$module > /dev/null && \
-			govulncheck ./...  && \
-			popd > /dev/null; \
-		done \
+			echo "scanning" $$module; \
+			(cd $$module && govulncheck ./...) || status=1; \
+		done; \
+		exit $$status \
+	)
+
+###########
+# tidy    #
+###########
+
+tidy-all: ## go mod tidy every module, fails if any module cannot be tidied
+	@( \
+		status=0; \
+		for module in $(ALL_MODULES_SPACE_SEP); do \
+			(cd $$module && go mod tidy) || status=1; \
+		done; \
+		exit $$status \
 	)
 
 ###########

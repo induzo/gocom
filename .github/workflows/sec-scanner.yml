@@ -14,8 +14,10 @@ permissions:
   contents: read
 
 env:
-  TRIVY_VERSION: "0.76.2"
-  GOVULNCHECK_VERSION: "v1.9.0"
+  TRIVY_VERSION: "0.77.0"
+  GOVULNCHECK_VERSION: "v1.11.0"
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 
 jobs:
   sec-scan:
@@ -23,33 +25,30 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # we use 0 here as we need it for gitguardian to inspect everything
+          persist-credentials: false
+          fetch-depth: 0 # full history for gitleaks
       - name: Install Go
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: 'go.work'
       - name: Install trivy
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b $HOME/.local/bin v"$TRIVY_VERSION"
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/v"$TRIVY_VERSION"/contrib/install.sh | sh -s -- -b "$HOME/.local/bin" v"$TRIVY_VERSION"
       - name: Run security scan with aquasecurity trivy
         run: make trivy-scan
       - name: Install govuln
         run: |
-          go install golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}
+          go install golang.org/x/vuln/cmd/govulncheck@"$GOVULNCHECK_VERSION"
       - name: Run security scan with govuln
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GOPRIVATE: github.com/induzo/*
+        run: make vuln-scan-all
+      - name: Install gitleaks
         run: |
-          git config --global url."https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com".insteadOf "https://github.com"
-          make vuln-scan-all
-      - name: GitGuardian scan
-        uses: GitGuardian/ggshield-action@v1.56.1
-        env:
-          GITHUB_PUSH_BEFORE_SHA: ${{ github.event.before }}
-          GITHUB_PUSH_BASE_SHA: ${{ github.event.base }}
-          GITHUB_PULL_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v"$GITLEAKS_VERSION"/gitleaks_"$GITLEAKS_VERSION"_linux_x64.tar.gz
+          echo "$GITLEAKS_SHA256  gitleaks.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf gitleaks.tar.gz -C "$HOME/.local/bin" gitleaks
+          rm gitleaks.tar.gz
+      - name: Secret scan with gitleaks
+        run: gitleaks git --redact --no-banner .
