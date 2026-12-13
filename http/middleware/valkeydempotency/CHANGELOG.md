@@ -2,10 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## [http/middleware/valkeydempotency/v0.6.2] - 2026-11-15
+## [http/middleware/valkeydempotency/v0.6.3] - 2026-12-13
+
+### Documentation
+
+- Update CHANGELOG.md for http/middleware/valkeydempotency/v0.6.2
 
 ### Miscellaneous Tasks
 
+- Update deps
 - Update deps
 - Update deps
 
