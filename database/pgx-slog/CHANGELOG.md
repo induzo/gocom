@@ -2,11 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [database/pgx-slog/v1.0.52] - 2026-12-13
+## [database/pgx-slog/v1.0.51] - 2026-12-13
 
 ### Documentation
 
 - Update CHANGELOG.md for database/pgx-slog/v1.0.51
+- Update CHANGELOG.md for database/pgx-slog/v1.0.52
 
 ### Miscellaneous Tasks
 
