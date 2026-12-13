@@ -11,7 +11,7 @@ all: docs-gen changelogs-gen readme-version-table-update
 
 # ALL_MODULES=$(shell go work edit -json | grep DiskPath | sed -E 's:^.*gocom/(.*)":\1:' | sed -E 's:/v[0-9]+$$::')
 
-ALL_MODULES=$(shell go work edit -print | grep "./" | cut -d ' ' -f 8 | sed 's|\./||')
+ALL_MODULES=$(shell go work edit -json | sed -n 's|.*"DiskPath": "\./\(.*\)".*|\1|p')
 
 ALL_MODULES_SPACE_SEP=$(shell echo $(ALL_MODULES) | xargs printf "%s ")
 
@@ -56,15 +56,15 @@ changelogs-gen: ## generate changelog for every module.
 # versions update in README #
 #############################
 
-readme-version-table-update: ## update version table in README.md to latest version.
-	@for module in $(ALL_MODULES_SPACE_SEP); do \
-		latest=$$(git tag --list "$$module/v*" | sort -V | tail -n1 | sed "s|$$module/v||"); \
-		[ -z "$$latest" ] && continue; \
-		awk -F'|' -v OFS='|' -v module="$$module" -v latest="$$latest" \
-			'index($$0, "]("module")") { sub(/[0-9]+\.[0-9]+\.[0-9]+/, latest, $$4) } 1' \
-			README.md > README.md.tmp && mv README.md.tmp README.md; \
-	done; \
-	git commit -m "docs(readme): update latest versions" ./README.md
+readme-version-table-update: ## set each go.work module's version in the README table to its latest release tag
+	@for module in $(ALL_MODULES); do \
+		latest=$$(git tag --list "$$module/v*" --sort=-version:refname | grep -E "/v[0-9]+\.[0-9]+\.[0-9]+$$" | head -n1 | sed "s|^$$module/v||"); \
+		if [ -z "$$latest" ]; then echo "$$module: no release tag, skipped"; continue; fi; \
+		grep -qF "| [$$module]($$module)" README.md || { echo "$$module: no row in README.md, skipped"; continue; }; \
+		awk -F'|' -v OFS='|' -v row="| [$$module]($$module)" -v v="$$latest" \
+			'index($$0, row) == 1 { sub(/[^ ]+/, v, $$4) } 1' README.md > README.md.tmp && mv README.md.tmp README.md; \
+		echo "$$module: $$latest"; \
+	done
 
 
 ########
