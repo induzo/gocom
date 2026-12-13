@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797128342899,
+  "lastUpdate": 1797129045726,
   "repoUrl": "https://github.com/induzo/gocom",
   "entries": {
     "Benchmark": [
@@ -2304,6 +2304,54 @@ window.BENCHMARK_DATA = {
             "value": 44,
             "unit": "allocs/op",
             "extra": "5467 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "committer": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "distinct": true,
+          "id": "c20a55916994c2acddd72f23649955baa30273a3",
+          "message": "docs(changelog): update CHANGELOG.md for http/middleware/valkeydempotency/v0.6.3",
+          "timestamp": "2026-12-13T10:29:33+08:00",
+          "tree_id": "799ca1aa28fb3cb930a3e696abe0b97bc5bcd86b",
+          "url": "https://github.com/induzo/gocom/commit/c20a55916994c2acddd72f23649955baa30273a3"
+        },
+        "date": 1797129045054,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkStoreStoreResponse",
+            "value": 329626,
+            "unit": "ns/op\t    3042 B/op\t      44 allocs/op",
+            "extra": "3573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - ns/op",
+            "value": 329626,
+            "unit": "ns/op",
+            "extra": "3573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - B/op",
+            "value": 3042,
+            "unit": "B/op",
+            "extra": "3573 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - allocs/op",
+            "value": 44,
+            "unit": "allocs/op",
+            "extra": "3573 times\n4 procs"
           }
         ]
       }
