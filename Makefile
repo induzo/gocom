@@ -180,7 +180,7 @@ release-specific: ## release selection module, gen-changelog, gen docs, commit a
 		{ git diff --quiet -- ./$$module/README.md || git commit -m "docs: update docs for module $$module" ./$$module/README.md; } && \
 		go work sync && \
 		{ git diff --quiet -- ./go.work ./go.work.sum || git commit -m "chore: update go.work" ./go.work ./go.work.sum; } && \
-		git tag $$TAG && \
+		git tag -m "$$TAG" $$TAG && \
 		printf "\nrelease tagged $$TAG\nif everything looks good, run: git push origin $$TAG\n"; \
 		break; \
 	done
