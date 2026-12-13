@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - Update CHANGELOG.md for http/middleware/valkeydempotency/v0.6.2
 - Update CHANGELOG.md for http/middleware/valkeydempotency/v0.6.3
+- Update CHANGELOG.md for http/middleware/valkeydempotency/v0.6.3
 
 ### Miscellaneous Tasks
 
