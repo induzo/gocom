@@ -2,11 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
-## [database/pginit/v2.3.2] - 2026-11-15
+## [database/pginit/v2.3.3] - 2026-12-13
+
+### Documentation
+
+- Update CHANGELOG.md for database/pginit/v2.3.2
 
 ### Miscellaneous Tasks
 
 - Update deps
+- Update deps
+- Precommit update
 - Update deps
 
 ## [database/pginit/v2.3.1] - 2026-11-03
