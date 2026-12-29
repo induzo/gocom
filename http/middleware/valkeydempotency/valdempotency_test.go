@@ -1,12 +1,12 @@
 package valkeydempotency
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"testing"
 
-	"github.com/ory/dockertest/v3"
-	"github.com/ory/dockertest/v3/docker"
+	"github.com/ory/dockertest/v4"
 	"github.com/valkey-io/valkey-go"
 	"go.uber.org/goleak"
 )
@@ -14,34 +14,33 @@ import (
 var testValkeyPortHost string
 
 func TestMain(m *testing.M) {
-	pool, err := dockertest.NewPool("")
+	// Wrap removes the containers once the tests are done, even on a hang or an interrupt
+	goleak.VerifyTestMain(dockertest.Wrap(context.Background(), func() int {
+		if err := setupValkey(context.Background()); err != nil {
+			log.Printf("could not set up valkey: %s", err)
+
+			return 1
+		}
+
+		return m.Run()
+	}))
+}
+
+func setupValkey(ctx context.Context) error {
+	pool, err := dockertest.NewPool(ctx, "")
 	if err != nil {
-		log.Fatalf("Could not construct pool: %s", err)
+		return fmt.Errorf("could not construct pool: %w", err)
 	}
 
-	// uses pool to try to connect to Docker
-	err = pool.Client.Ping()
+	resource, err := pool.Run(ctx, "valkey/valkey", dockertest.WithTag("8"))
 	if err != nil {
-		log.Fatalf("Could not connect to Docker: %s", err)
+		return fmt.Errorf("could not start resource: %w", err)
 	}
-
-	// pulls an image, creates a container based on it and runs it
-	resource, err := pool.RunWithOptions(&dockertest.RunOptions{
-		Repository: "valkey/valkey",
-		Tag:        "8",
-	}, func(config *docker.HostConfig) {
-		config.AutoRemove = true
-		config.RestartPolicy = docker.RestartPolicy{Name: "no"}
-	})
-	if err != nil {
-		log.Fatalf("Could not start resource: %s", err)
-	}
-
-	resource.Expire(240) // Tell docker to hard kill the container within 4mn
 
 	testValkeyPortHost = resource.GetHostPort("6379/tcp")
 
-	if err := pool.Retry(func() error {
+	// retry, because the application in the container might not be ready to accept connections yet
+	if err := pool.Retry(ctx, 0, func() error {
 		client, err := valkey.NewClient(
 			valkey.ClientOption{InitAddress: []string{testValkeyPortHost}},
 		)
@@ -53,17 +52,8 @@ func TestMain(m *testing.M) {
 
 		return nil
 	}); err != nil {
-		log.Fatalf("Could not connect to valkey container: %s", err)
+		return fmt.Errorf("could not connect to valkey container: %w", err)
 	}
 
-	goleak.VerifyTestMain(m,
-		goleak.IgnoreTopFunction("internal/poll.runtime_pollWait"),
-		goleak.IgnoreTopFunction("net/http.(*persistConn).roundTrip"),
-		goleak.IgnoreTopFunction("net/http.(*persistConn).writeLoop"),
-	)
-
-	// You can't defer this because os.Exit doesn't care for defer
-	if err := pool.Purge(resource); err != nil {
-		log.Fatalf("Could not purge resource: %s", err)
-	}
+	return nil
 }
