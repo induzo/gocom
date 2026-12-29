@@ -2,11 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [database/pginit/v2.3.4] - 2026-12-29
+
+### Miscellaneous Tasks
+
+- Update work sync
+- Update deps
+
 ## [database/pginit/v2.3.3] - 2026-12-13
 
 ### Documentation
 
 - Update CHANGELOG.md for database/pginit/v2.3.2
+- Update CHANGELOG.md for database/pginit/v2.3.3
 
 ### Miscellaneous Tasks
 
