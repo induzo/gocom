@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798510695089,
+  "lastUpdate": 1798510759183,
   "repoUrl": "https://github.com/induzo/gocom",
   "entries": {
     "Benchmark": [
@@ -2496,6 +2496,54 @@ window.BENCHMARK_DATA = {
             "value": 43,
             "unit": "allocs/op",
             "extra": "2318 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "committer": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "distinct": true,
+          "id": "de809f97fc199d1130c44cfa7fbc10bdd1e59a8a",
+          "message": "docs: readme update",
+          "timestamp": "2026-12-29T10:17:44+08:00",
+          "tree_id": "6b34047b9753288046e2cb174c3c9025459a0d6c",
+          "url": "https://github.com/induzo/gocom/commit/de809f97fc199d1130c44cfa7fbc10bdd1e59a8a"
+        },
+        "date": 1798510758359,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkStoreStoreResponse",
+            "value": 219237,
+            "unit": "ns/op\t    3045 B/op\t      44 allocs/op",
+            "extra": "5244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - ns/op",
+            "value": 219237,
+            "unit": "ns/op",
+            "extra": "5244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - B/op",
+            "value": 3045,
+            "unit": "B/op",
+            "extra": "5244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - allocs/op",
+            "value": 44,
+            "unit": "allocs/op",
+            "extra": "5244 times\n4 procs"
           }
         ]
       }
