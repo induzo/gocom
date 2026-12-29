@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798509822156,
+  "lastUpdate": 1798510689563,
   "repoUrl": "https://github.com/induzo/gocom",
   "entries": {
     "Benchmark": [
@@ -5394,6 +5394,54 @@ window.BENCHMARK_DATA = {
             "value": 403,
             "unit": "allocs/op",
             "extra": "482 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "committer": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "distinct": true,
+          "id": "5902a6449345fdc811ac9c3568797626990bb3fb",
+          "message": "chore(http/middleware/valkeydempotency): update test deps",
+          "timestamp": "2026-12-29T10:17:03+08:00",
+          "tree_id": "c267aab86ead644c94e741882ed73cce86ece9a6",
+          "url": "https://github.com/induzo/gocom/commit/5902a6449345fdc811ac9c3568797626990bb3fb"
+        },
+        "date": 1798510689065,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkConnPool",
+            "value": 2640808,
+            "unit": "ns/op\t  101071 B/op\t     397 allocs/op",
+            "extra": "460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkConnPool - ns/op",
+            "value": 2640808,
+            "unit": "ns/op",
+            "extra": "460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkConnPool - B/op",
+            "value": 101071,
+            "unit": "B/op",
+            "extra": "460 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkConnPool - allocs/op",
+            "value": 397,
+            "unit": "allocs/op",
+            "extra": "460 times\n4 procs"
           }
         ]
       }
