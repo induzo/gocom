@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798509717546,
+  "lastUpdate": 1798509822156,
   "repoUrl": "https://github.com/induzo/gocom",
   "entries": {
     "Benchmark": [
@@ -5346,6 +5346,54 @@ window.BENCHMARK_DATA = {
             "value": 403,
             "unit": "allocs/op",
             "extra": "308 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "committer": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "distinct": true,
+          "id": "5ee0204c8a2ae100656e8732bf1af7b456cf971b",
+          "message": "docs: readme update",
+          "timestamp": "2026-12-29T10:02:24+08:00",
+          "tree_id": "1d6d2e73f431458a8b84978e373deb5dfaecaf62",
+          "url": "https://github.com/induzo/gocom/commit/5ee0204c8a2ae100656e8732bf1af7b456cf971b"
+        },
+        "date": 1798509821759,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkConnPool",
+            "value": 2479105,
+            "unit": "ns/op\t  101334 B/op\t     403 allocs/op",
+            "extra": "482 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkConnPool - ns/op",
+            "value": 2479105,
+            "unit": "ns/op",
+            "extra": "482 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkConnPool - B/op",
+            "value": 101334,
+            "unit": "B/op",
+            "extra": "482 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkConnPool - allocs/op",
+            "value": 403,
+            "unit": "allocs/op",
+            "extra": "482 times\n4 procs"
           }
         ]
       }
