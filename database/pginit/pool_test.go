@@ -6,15 +6,12 @@ import (
 	"fmt"
 	"log"
 	"log/slog"
-	"net"
-	"os"
 	"testing"
 	"time"
 
 	"github.com/gofrs/uuid/v5"
 	"github.com/jackc/pgx/v5"
-	"github.com/ory/dockertest/v3"
-	"github.com/ory/dockertest/v3/docker"
+	"github.com/ory/dockertest/v4"
 	"github.com/shopspring/decimal"
 	"go.uber.org/goleak"
 )
@@ -22,81 +19,63 @@ import (
 var connStr string
 
 func TestMain(m *testing.M) {
-	// uses a sensible default on windows (tcp/http) and linux/osx (socket)
-	pool, err := dockertest.NewPool("")
+	// Wrap removes the containers once the tests are done, even on a hang or an interrupt
+	goleak.VerifyTestMain(dockertest.Wrap(context.Background(), func() int {
+		if err := setupPostgres(context.Background()); err != nil {
+			log.Printf("could not set up postgres: %s", err)
+
+			return 1
+		}
+
+		return m.Run()
+	}))
+}
+
+func setupPostgres(ctx context.Context) error {
+	pool, err := dockertest.NewPool(ctx, "")
 	if err != nil {
-		log.Fatalf("Could not construct pool: %s", err)
+		return fmt.Errorf("could not construct pool: %w", err)
 	}
 
-	// uses pool to try to connect to Docker
-	errP := pool.Client.Ping()
-	if errP != nil {
-		log.Fatalf("Could not connect to Docker: %s", errP)
-	}
-
-	// pulls an image, creates a container based on it and runs it
-	resource, errP := pool.RunWithOptions(
-		&dockertest.RunOptions{
-			Repository: "postgres",
-			Tag:        "16",
-			Env: []string{
-				"POSTGRES_USER=postgres",
-				"POSTGRES_PASSWORD=postgres", // pragma: allowlist secret
-				"POSTGRES_DB=datawarehouse",
-			},
-		}, func(config *docker.HostConfig) {
-			// set AutoRemove to true so that stopped container goes away by itself
-			config.AutoRemove = true
-			config.RestartPolicy = docker.RestartPolicy{
-				Name: "no",
-			}
-		})
-	if errP != nil {
-		log.Fatalf("Could not start resource: %s", errP)
+	resource, err := pool.Run(
+		ctx,
+		"postgres",
+		dockertest.WithTag("16"),
+		dockertest.WithEnv([]string{
+			"POSTGRES_USER=postgres",
+			"POSTGRES_PASSWORD=postgres", // pragma: allowlist secret
+			"POSTGRES_DB=datawarehouse",
+		}),
+	)
+	if err != nil {
+		return fmt.Errorf("could not start resource: %w", err)
 	}
 
 	connStr = fmt.Sprintf(
 		"postgres://postgres:postgres@%s/datawarehouse?sslmode=disable",
-		net.JoinHostPort(resource.GetBoundIP("5432/tcp"), resource.GetPort("5432/tcp")),
+		resource.GetHostPort("5432/tcp"),
 	)
 
-	if err := resource.Expire(
-		300,
-	); err != nil { // Tell docker to hard kill the container in 5 minutes
-		log.Fatalf("Could not set container expiry: %s", err)
-	}
-
-	// exponential backoff-retry, because the application in the container might not be ready to accept connections yet
-	if err := pool.Retry(func() error {
+	// retry, because the application in the container might not be ready to accept connections yet
+	if err := pool.Retry(ctx, 0, func() error {
 		pgi, err := New(connStr)
 		if err != nil {
 			return err
 		}
 
-		db, errC := pgi.ConnPool(context.Background())
-		if errC == nil {
-			db.Close()
+		db, err := pgi.ConnPool(ctx)
+		if err != nil {
+			return err
 		}
 
-		return errC
+		db.Close()
+
+		return nil
 	}); err != nil {
-		log.Fatalf("Could not connect to database: %s", err)
+		return fmt.Errorf("could not connect to database: %w", err)
 	}
 
-	goleak.VerifyTestMain(m,
-		goleak.IgnoreTopFunction("internal/poll.runtime_pollWait"),
-		goleak.IgnoreTopFunction("net/http.(*persistConn).roundTrip"),
-		goleak.IgnoreTopFunction("net/http.(*persistConn).writeLoop"),
-	)
-
-	code := m.Run()
-
-	// You can't defer this because os.Exit doesn't care for defer
-	if err := pool.Purge(resource); err != nil {
-		log.Fatalf("Could not purge resource: %s", err)
-	}
-
-	os.Exit(code)
+	return nil
 }
 
 func TestConnPool(t *testing.T) {
