@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798509712598,
+  "lastUpdate": 1798510695089,
   "repoUrl": "https://github.com/induzo/gocom",
   "entries": {
     "Benchmark": [
@@ -2448,6 +2448,54 @@ window.BENCHMARK_DATA = {
             "value": 43,
             "unit": "allocs/op",
             "extra": "2930 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "committer": {
+            "email": "vincent@serpoul.com",
+            "name": "vincentserpoul",
+            "username": "vincentserpoul"
+          },
+          "distinct": true,
+          "id": "5902a6449345fdc811ac9c3568797626990bb3fb",
+          "message": "chore(http/middleware/valkeydempotency): update test deps",
+          "timestamp": "2026-12-29T10:17:03+08:00",
+          "tree_id": "c267aab86ead644c94e741882ed73cce86ece9a6",
+          "url": "https://github.com/induzo/gocom/commit/5902a6449345fdc811ac9c3568797626990bb3fb"
+        },
+        "date": 1798510694200,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkStoreStoreResponse",
+            "value": 515580,
+            "unit": "ns/op\t    3045 B/op\t      43 allocs/op",
+            "extra": "2318 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - ns/op",
+            "value": 515580,
+            "unit": "ns/op",
+            "extra": "2318 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - B/op",
+            "value": 3045,
+            "unit": "B/op",
+            "extra": "2318 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkStoreStoreResponse - allocs/op",
+            "value": 43,
+            "unit": "allocs/op",
+            "extra": "2318 times\n4 procs"
           }
         ]
       }
