@@ -2,7 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [database/pginit/v2.3.5] - 2026-12-29
+
+### Miscellaneous Tasks
+
+- Update test deps
+
 ## [database/pginit/v2.3.4] - 2026-12-29
+
+### Documentation
+
+- Update CHANGELOG.md for database/pginit/v2.3.4
 
 ### Miscellaneous Tasks
 
